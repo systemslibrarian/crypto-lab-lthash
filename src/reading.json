@@ -1,0 +1,21 @@
+[
+  {
+    "label": "LtHash update-propagation construction",
+    "citation": "Kevin Lewi, Wonho Kim, Ilya Maykov, Stephen Weis. Securing Update Propagation with Homomorphic Hashing. Cryptology ePrint Archive, Paper 2019/227, 2019.",
+    "doi": null,
+    "catalogId": "EP2019-0227",
+    "checkedUtc": "2026-12-21",
+    "officialSource": "https://eprint.iacr.org/2019/227",
+    "linkLabel": "ePrint report",
+    "noDoiReason": "No DOI is displayed in the checked author publication record; the ePrint identifier is retained.",
+    "note": "The construction paper referenced by the lab for finite-set hashing and signed update propagation."
+  },
+  {
+    "doi": "10.17487/RFC7693",
+    "citation": "M-J. Saarinen (ed.), J-P. Aumasson. The BLAKE2 Cryptographic Hash and Message Authentication Code (MAC). RFC 7693, 2015.",
+    "catalogId": "CL18905",
+    "checkedUtc": "2026-12-21",
+    "label": "BLAKE2b component",
+    "note": "The BLAKE2b base-function specification. BLAKE2Xb is a separately specified extendable-output construction."
+  }
+]

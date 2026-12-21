@@ -112,3 +112,14 @@ Everything runs in the browser with no network I/O after the static load. For a 
 *One of the browser demos in the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
 
 *"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*
+
+## Further reading
+
+<!-- BEGIN GENERATED FURTHER READING -->
+
+- **LtHash update-propagation construction.** Kevin Lewi, Wonho Kim, Ilya Maykov, Stephen Weis. Securing Update Propagation with Homomorphic Hashing. Cryptology ePrint Archive, Paper 2019/227, 2019. [ePrint report](https://eprint.iacr.org/2019/227). The construction paper referenced by the lab for finite-set hashing and signed update propagation.
+- **BLAKE2b component.** M-J. Saarinen (ed.), J-P. Aumasson. The BLAKE2 Cryptographic Hash and Message Authentication Code (MAC). RFC 7693, 2015. [doi:10.17487/RFC7693](https://doi.org/10.17487/RFC7693). The BLAKE2b base-function specification. BLAKE2Xb is a separately specified extendable-output construction.
+
+<!-- END GENERATED FURTHER READING -->
+
+The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.

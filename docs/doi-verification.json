@@ -1,0 +1,50 @@
+{
+  "checkedUtc": "2026-12-21T13:53:00.033770+00:00",
+  "scope": "Bibliographic DOI, author and edition checks for defining constructions and secure-implementation standards. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged.",
+  "records": [
+    {
+      "doi": "10.17487/RFC7693",
+      "crossrefDoi": "10.17487/rfc7693",
+      "title": "The BLAKE2 Cryptographic Hash and Message Authentication Code (MAC)",
+      "authors": [
+        "J-P. Aumasson"
+      ],
+      "editors": [
+        "M-J. Saarinen"
+      ],
+      "year": 2015,
+      "publisher": "RFC Editor",
+      "officialSource": "https://www.rfc-editor.org/info/rfc7693",
+      "crossrefSource": "https://api.crossref.org/works/10.17487/RFC7693",
+      "primaryMetadataSource": "https://www.rfc-editor.org/rfc/rfc7693.txt",
+      "catalogId": "CL18905",
+      "catalogRowAtCheck": 43938,
+      "citation": "M-J. Saarinen (ed.), J-P. Aumasson. The BLAKE2 Cryptographic Hash and Message Authentication Code (MAC). RFC 7693, 2015."
+    }
+  ],
+  "otherReferences": [
+    {
+      "label": "LtHash update-propagation construction",
+      "citation": "Kevin Lewi, Wonho Kim, Ilya Maykov, Stephen Weis. Securing Update Propagation with Homomorphic Hashing. Cryptology ePrint Archive, Paper 2019/227, 2019.",
+      "doi": null,
+      "catalogId": "EP2019-0227",
+      "checkedUtc": "2026-12-21",
+      "officialSource": "https://eprint.iacr.org/2019/227",
+      "linkLabel": "ePrint report",
+      "noDoiReason": "No DOI is displayed in the checked author publication record; the ePrint identifier is retained.",
+      "note": "The construction paper referenced by the lab for finite-set hashing and signed update propagation.",
+      "title": "Securing Update Propagation with Homomorphic Hashing",
+      "authors": [
+        "Kevin Lewi",
+        "Wonho Kim",
+        "Ilya Maykov",
+        "Stephen Weis"
+      ],
+      "year": 2019,
+      "catalogRowAtCheck": 26019,
+      "officialMetadataSource": "https://klewi.com/",
+      "deploymentSource": "https://engineering.fb.com/2019/03/01/security/homomorphic-hashing/",
+      "editionNote": "Title, author byline and year verified from the author’s publication record and catalog. The report body and catalog copy were not compared."
+    }
+  ]
+}
