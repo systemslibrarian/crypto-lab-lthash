@@ -137,7 +137,14 @@ textarea.mono-input { resize: vertical; min-height: 4.5rem; }
 
 /* Styled selects: appearance none plus a custom chevron (drawn with a border
    triangle, so no background-image and nothing for the CSP to allow). */
-.select-wrap { position: relative; display: inline-block; }
+/* A <select> is as wide as its longest option, and a grid or flex item does not shrink
+   below that on its own. At 380px the size list of exhibits 4 and 5 is a few pixels wider
+   than its column, which scrolls the WHOLE DOCUMENT sideways (WCAG 1.4.10, Reflow) rather
+   than the control. Letting these boxes shrink keeps the overflow inside the select, where
+   it belongs. Measured at 1280px as well: nothing else moves, because every select there is
+   narrower than its column. */
+.controls > *, .control-row > *, .control { min-width: 0; }
+.select-wrap { position: relative; display: inline-block; max-width: 100%; min-width: 0; }
 .select-wrap select {
   appearance: none;
   -webkit-appearance: none;
@@ -149,6 +156,10 @@ textarea.mono-input { resize: vertical; min-height: 4.5rem; }
   border: 1px solid var(--control-border);
   border-radius: 8px;
   cursor: pointer;
+  box-sizing: border-box;
+  max-width: 100%;
+  min-width: 0;
+  text-overflow: ellipsis;
 }
 .select-wrap::after {
   content: "";
@@ -376,3 +387,46 @@ textarea.mono-input { resize: vertical; min-height: 4.5rem; }
 #further-reading ul { padding-left: 1.25rem; list-style: disc; }
 #further-reading li + li { margin-top: 0.9rem; }
 #further-reading a { color: var(--accent-text); text-decoration: underline; text-underline-offset: 0.12em; }
+
+/* ---------- Student Challenge (the shared panel brings its own stylesheet) ---------- */
+.challenge-callout { background: color-mix(in oklab, var(--accent) 8%, transparent); }
+.challenge-callout a { font-weight: 700; }
+.challenge-shell { scroll-margin-top: 5rem; }
+#challenge {
+  /* The shared panel reads these names. They point at this lab's own colours. */
+  --student-accent: var(--accent);
+  --student-accent-hover: var(--accent);
+  --student-accent-ink: var(--accent-ink);
+  --student-bg: var(--bg);
+  --student-bg-raised: var(--surface-2);
+  --student-surface: var(--surface);
+  --student-surface-2: var(--surface-2);
+  --student-surface-3: var(--border);
+  --student-border: var(--border);
+  --student-border-strong: var(--control-border);
+  --student-text: var(--text);
+  --student-text-dim: var(--text);
+  --student-text-muted: var(--text-dim);
+  --student-neutral: var(--text);
+  --student-neutral-bg: var(--surface-2);
+  --student-ok: var(--ok-text);
+  --student-ok-bg: color-mix(in oklab, var(--ok) 16%, var(--surface));
+  --student-ok-ink: var(--text);
+  --student-warning: var(--alarm-text);
+  --student-warning-bg: color-mix(in oklab, var(--alarm) 16%, var(--surface));
+  --student-alarm: var(--bad-text);
+  --student-alarm-bg: color-mix(in oklab, var(--bad) 16%, var(--surface));
+  --student-alarm-ink: var(--text);
+  --student-display: var(--sans);
+  scroll-margin-top: 5rem;
+  /* Like the .card of every other exhibit: the panel's own heading and text must not touch its edge (they did at 380 px). */
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+/* Many code fonts draw ->, <= and == as one sign a beginner cannot type. */
+#challenge, #challenge :is(#student-code, input, select, pre, code) { font-variant-ligatures: none; }
+/* This page gives inline code a smaller size inside callouts; the worked solution and the
+   game record must keep the size and the plain background they were written for. */
+#challenge pre code { padding: 0; border: 0; background: none; font-size: inherit; }
+#challenge .student-query code { padding: 0; border: 0; background: none; border-radius: 0; }

@@ -185,6 +185,10 @@
         </aside>
       </div>
 
+      <aside class="challenge-callout" aria-label="Student challenge">
+        <a href="#challenge">🎯 Challenge — write your own attack in Python and measure it →</a>
+      </aside>
+
       <nav class="tabs" aria-label="Exhibits">
         <div class="tab-list" role="tablist" aria-label="LtHash exhibits">
           <button class="tab-btn" role="tab" id="tab-update" aria-selected="true" aria-controls="panel-update" data-panel="update">A Hash You Can Update</button>
@@ -193,6 +197,7 @@
           <button class="tab-btn" role="tab" id="tab-recursion" aria-selected="false" aria-controls="panel-recursion" data-panel="recursion" tabindex="-1">Cancel Them All</button>
           <button class="tab-btn" role="tab" id="tab-twobit" aria-selected="false" aria-controls="panel-twobit" data-panel="twobit" tabindex="-1">Two Bits At A Time</button>
           <button class="tab-btn" role="tab" id="tab-limit" aria-selected="false" aria-controls="panel-limit" data-panel="limit" tabindex="-1">Updates Correct, Sets Different</button>
+          <button class="tab-btn" role="tab" id="tab-challenge" aria-selected="false" aria-controls="panel-challenge" data-panel="challenge" tabindex="-1">Challenge</button>
         </div>
       </nav>
 
@@ -203,6 +208,9 @@
         <section id="panel-recursion" class="panel" role="tabpanel" aria-labelledby="tab-recursion" tabindex="0" hidden></section>
         <section id="panel-twobit" class="panel" role="tabpanel" aria-labelledby="tab-twobit" tabindex="0" hidden></section>
         <section id="panel-limit" class="panel" role="tabpanel" aria-labelledby="tab-limit" tabindex="0" hidden></section>
+        <section id="panel-challenge" class="panel challenge-shell" role="tabpanel" aria-labelledby="tab-challenge" tabindex="0" hidden>
+          <div id="challenge"></div>
+        </section>
       </main>
 
       <!-- BEGIN GENERATED FURTHER READING -->

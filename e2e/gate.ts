@@ -283,7 +283,7 @@ export async function boot(page: Page, theme: 'dark' = 'dark'): Promise<void> {
 
   // The page really rendered.
   await expect(page.locator('main')).toHaveCount(1);
-  await expect(page.locator('.tab-btn')).toHaveCount(6);
+  await expect(page.locator('.tab-btn')).toHaveCount(7);
 
   // The shared skip link points at an id that exists. axe's skip-link rule is
   // best-practice, not WCAG-tagged, so `withTags` never runs it — a skip link
@@ -313,6 +313,10 @@ export async function boot(page: Page, theme: 'dark' = 'dark'): Promise<void> {
     await expect(page.locator(`#panel-${id}`)).toBeHidden();
     await expect(page.locator(`#panel-${id}`)).toBeEmpty();
   }
+  // The Challenge panel ships with its mount point and nothing else: the shared student
+  // workspace is mounted the first time its tab opens, so no Python is loaded on arrival.
+  await expect(page.locator('#panel-challenge')).toBeHidden();
+  await expect(page.locator('#challenge')).toBeEmpty();
 
   // Every shipped control default, as a SHAPE. The item box holds a word;
   // WHICH word is a claim and belongs in claims.spec.ts. Asserting the string
@@ -950,4 +954,27 @@ export async function driveAllStates(page: Page, theme: string): Promise<void> {
   await page.locator('#panel-limit .table-wrap').first().focus().catch(() => undefined);
   await page.getByRole('tab', { name: /Updates Correct/ }).focus();
   await scanAt('the active tab focused');
+
+  // ── 7. The Challenge ───────────────────────────────────────────────────
+  // Last, because it is the only state that starts a Python runtime, and because the
+  // hover and focus states above need the exhibits' own controls on screen.
+  await openTab(page, /^Challenge$/, '#panel-challenge');
+  await scanAt('challenge: the panel as a student arrives at it, nothing run yet');
+
+  for (const summary of await page.locator('#challenge summary:visible').all()) await summary.click();
+  await scanAt('challenge: the quick reference and the worked solution open');
+
+  // A finished batch, and then a run stopped by an exception. Neither program prints
+  // anything, so the shared output box stays hidden: it carries the same accessible name
+  // as the <pre> inside it, which axe's landmark-unique rule reports.
+  await page.locator('#student-load-worked').click();
+  await page.locator('#student-run').click();
+  await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'complete', { timeout: 300_000 });
+  await expect(page.locator('#student-wins')).toHaveText('10');
+  await scanAt('challenge: ten games played and every one won');
+
+  await page.locator('#student-code').fill('def build_input(oracle) -> list[int]:\n    raise RuntimeError("stopped on purpose")\n');
+  await page.locator('#student-run').click();
+  await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'error', { timeout: 300_000 });
+  await scanAt('challenge: a run stopped by an exception');
 }

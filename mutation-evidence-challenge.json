@@ -1,0 +1,226 @@
+{
+  "recordedAt": "2026-12-22T23:47:18.649Z",
+  "testFile": "src/challenge/zero-multiset.test.ts",
+  "sourceSha256": "ca3c618f25ade2e494e84d82b895d884b395d41d6f72902612fc1ac6a8a8bbab",
+  "baselineArtifactSha256": "4ee4286dfa143ea13ef094d5d7b77e95eb0667d5894e160da65d6e3356fe0144",
+  "restoredArtifactSha256": "4ee4286dfa143ea13ef094d5d7b77e95eb0667d5894e160da65d6e3356fe0144",
+  "mutations": [
+    {
+      "name": "copies are no longer needed",
+      "file": "src/challenge/zero-multiset.ts",
+      "artifactSha256": "95dcf97592610805f39deab787fda966b1debc864fac07a4a431b7f61c424132",
+      "failedTest": "needs copies, a zero digest and an odd count, each on its own"
+    },
+    {
+      "name": "only the first word of the digest is checked",
+      "file": "src/challenge/zero-multiset.ts",
+      "artifactSha256": "42c26db23d2e1ae0fb3b156606b4d3ecbcc7e184052195a7618a87b69c6683bf",
+      "failedTest": "needs copies, a zero digest and an odd count, each on its own"
+    },
+    {
+      "name": "any count that is not zero passes for odd",
+      "file": "src/challenge/zero-multiset.ts",
+      "artifactSha256": "97443557da3638af73576f1da0726c0d270fe7df4b2d141608b21e02e7ece680",
+      "failedTest": "needs copies, a zero digest and an odd count, each on its own"
+    },
+    {
+      "name": "an answer with no copies at all counts as a win",
+      "file": "src/challenge/zero-multiset.ts",
+      "artifactSha256": "95b0accebff1a767efafe1200a5a49f009339f8f4b92f5cc447e9cd8cc2f2124",
+      "failedTest": "needs copies, a zero digest and an odd count, each on its own"
+    },
+    {
+      "name": "the zero digest is dropped from the win",
+      "file": "src/challenge/zero-multiset.ts",
+      "artifactSha256": "a36c723cf1143422f57a29cc055f7f30be2dfa227d1e2ef7c3586817ac372f81",
+      "failedTest": "needs copies, a zero digest and an odd count, each on its own"
+    },
+    {
+      "name": "the odd count is dropped from the win",
+      "file": "src/challenge/zero-multiset.ts",
+      "artifactSha256": "81e852fbb0fa7fbde41157b3973acba6f52dce353da4a0a144654334a11d7c82",
+      "failedTest": "needs copies, a zero digest and an odd count, each on its own"
+    },
+    {
+      "name": "the answer is judged in multiset mode a second time instead of set mode",
+      "file": "src/challenge/zero-multiset.ts",
+      "artifactSha256": "f380a5fd33f1a5aa614016327b42a0f455119d6382c07ee8e3dd32113af7080c",
+      "failedTest": "needs copies, a zero digest and an odd count, each on its own"
+    },
+    {
+      "name": "the instance is narrower than the page says",
+      "file": "src/challenge/zero-multiset.ts",
+      "artifactSha256": "1607de82f1750e040879f032a93b98e0daeecb56d8bdc8e8900ee7981630684b",
+      "failedTest": "pins the instance, the limits and the values info() discloses"
+    },
+    {
+      "name": "the modulus has one bit less than the page says",
+      "file": "src/challenge/zero-multiset.ts",
+      "artifactSha256": "66c22c54082c56404050a002a743a38b32759359e2d6a8ebe562324e8a4fa1ce",
+      "failedTest": "pins the instance, the limits and the values info() discloses"
+    },
+    {
+      "name": "the pool holds as many items as there are words",
+      "file": "src/challenge/zero-multiset.ts",
+      "artifactSha256": "0d70703fc7b951cc3b27cb40d2741184a3d217177f73945933cc7c542399f106",
+      "failedTest": "pins the instance, the limits and the values info() discloses"
+    },
+    {
+      "name": "a count of 2^d is allowed, which adds nothing",
+      "file": "src/challenge/zero-multiset.ts",
+      "artifactSha256": "20d5574119a3ad302d4424d1993db303ceb2c3126b087cfe2c980e262ccc5355",
+      "failedTest": "pins the instance, the limits and the values info() discloses"
+    },
+    {
+      "name": "more free calls than the page says",
+      "file": "src/challenge/zero-multiset.ts",
+      "artifactSha256": "31d2086d2a2a1dbbf899a5cab70e4379381c298514c5d2f4368b5d302e1e8222",
+      "failedTest": "pins the instance, the limits and the values info() discloses"
+    },
+    {
+      "name": "a second counted call is allowed",
+      "file": "src/challenge/zero-multiset.ts",
+      "artifactSha256": "f554daeb96112c00db745a9bf1b45c63f5dcad427d9c4bd0d57305defceb21d8",
+      "failedTest": "pins the instance, the limits and the values info() discloses"
+    },
+    {
+      "name": "info() hands out the vectors as well",
+      "file": "src/challenge/zero-multiset.ts",
+      "artifactSha256": "3692182f3f9c0552836e20bc6436828e2c64ec8b65295f0cd1c09867be5478c4",
+      "failedTest": "pins the instance, the limits and the values info() discloses"
+    },
+    {
+      "name": "the counted call answers with half of every word",
+      "file": "src/challenge/zero-multiset.ts",
+      "artifactSha256": "d1175f79bf5a5d859402ba9f0f0dd6fbbd7ec52c82653aad57599ab045448d90",
+      "failedTest": "pins the instance, the limits and the values info() discloses"
+    },
+    {
+      "name": "every game uses the same tag",
+      "file": "src/challenge/zero-multiset.ts",
+      "artifactSha256": "913994e6cd851360a0623b23a3aadd740359eb63df7d82c684643d21c0bbd51b",
+      "failedTest": "draws a new tag, new items and a new relation for every game"
+    },
+    {
+      "name": "every item of a game has the same name",
+      "file": "src/challenge/zero-multiset.ts",
+      "artifactSha256": "54ceb2b518d9c7ede5e0b921b314352ebd41b5d5616dab1bb1d34495027d26ea",
+      "failedTest": "pins the instance, the limits and the values info() discloses"
+    },
+    {
+      "name": "the pool is hashed at the deployed word width",
+      "file": "src/challenge/zero-multiset.ts",
+      "artifactSha256": "9f8226cee436ba1897bfebd8e056f6daf09517b33f3840680d5cd55257f51c11",
+      "failedTest": "reproduces the independent fixture vectors, answers and published anchors"
+    },
+    {
+      "name": "the digest is built from the wrong item",
+      "file": "src/challenge/zero-multiset.ts",
+      "artifactSha256": "ee8d74a42e88800ece07b23587f3106e2e187ee5a27a5d5241cfc50fc82e353c",
+      "failedTest": "is won by a primitive relation in fresh games and never by a relation modulo 2"
+    },
+    {
+      "name": "a list of the wrong length is accepted",
+      "file": "src/challenge/zero-multiset.ts",
+      "artifactSha256": "9fdbdc9c46884d0ab9b821b185eab26a7e1a630670853ce2d084552f06fb73ee",
+      "failedTest": "stops the game on a wrong return type, a bad count, an argument or a second call"
+    },
+    {
+      "name": "a count of 1.5 is accepted",
+      "file": "src/challenge/zero-multiset.ts",
+      "artifactSha256": "044809293d73fb617d2e726f0e7c9b3d4be7f55826cf71168b6bcb537af2f760",
+      "failedTest": "stops the game on a wrong return type, a bad count, an argument or a second call"
+    },
+    {
+      "name": "a negative count is accepted",
+      "file": "src/challenge/zero-multiset.ts",
+      "artifactSha256": "0ec11c2d85d49b1c8735a8d9c17cf6f5eff35ed7257c9d78dba0d993550f1203",
+      "failedTest": "stops the game on a wrong return type, a bad count, an argument or a second call"
+    },
+    {
+      "name": "the upper limit on a count is not enforced",
+      "file": "src/challenge/zero-multiset.ts",
+      "artifactSha256": "f4b22424e1e136b6196961298efb3b1cf06242139b60a4c3acaaa192723bda2c",
+      "failedTest": "stops the game on a wrong return type, a bad count, an argument or a second call"
+    },
+    {
+      "name": "bytes are quietly turned into counts",
+      "file": "src/challenge/zero-multiset.ts",
+      "artifactSha256": "f4bf5d2fc2adab6b9a88f1ce48e2b747e5fe16f242be3e43f45417f2fdee44ca",
+      "failedTest": "stops the game on a wrong return type, a bad count, an argument or a second call"
+    },
+    {
+      "name": "info() accepts an argument",
+      "file": "src/challenge/zero-multiset.ts",
+      "artifactSha256": "5b7ab30a0092bc23225edb8e501519acddc986cf0ca415c77db138adbd7623cb",
+      "failedTest": "stops the game on a wrong return type, a bad count, an argument or a second call"
+    },
+    {
+      "name": "vectors() accepts an argument",
+      "file": "src/challenge/zero-multiset.ts",
+      "artifactSha256": "05d020f3674adce3c98b5c7c8d7426ce8e9895c23499d3f299f7d7bedb661f7d",
+      "failedTest": "stops the game on a wrong return type, a bad count, an argument or a second call"
+    },
+    {
+      "name": "the free call limit is not enforced",
+      "file": "src/challenge/zero-multiset.ts",
+      "artifactSha256": "79001fd60fc5a4eb8c4576bf59d58d48fc29f38677f91376a4611651bd9bccf3",
+      "failedTest": "stops the game on a wrong return type, a bad count, an argument or a second call"
+    },
+    {
+      "name": "the query budget is not enforced",
+      "file": "src/challenge/zero-multiset.ts",
+      "artifactSha256": "03706227670bd7ca308af99cbcb605736a10569a1625cc93762779378bbd357d",
+      "failedTest": "stops the game on a wrong return type, a bad count, an argument or a second call"
+    },
+    {
+      "name": "the wrong word is named as the one that is not zero",
+      "file": "src/challenge/zero-multiset.ts",
+      "artifactSha256": "b5e166b6041e17f91ce5eef70cbb283222efb2502268825958f020864c71eaf1",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "the halved relation is said to live in the same modulus",
+      "file": "src/challenge/zero-multiset.ts",
+      "artifactSha256": "457010978b94dc71d04ae6a42fdbf4b6d05ddf7bbb9417980e5a32c983a34294",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "a win no longer says what set mode does with the same answer",
+      "file": "src/challenge/zero-multiset.ts",
+      "artifactSha256": "78f5ee527a5508dd717e8901d1ffa2524f730f93589841c1fe1931b7c0784033",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "set mode quotes no reason for its refusal",
+      "file": "src/challenge/zero-multiset.ts",
+      "artifactSha256": "9ed2bb8bf8a375f88b7dc663b10fa95712cf077a8165057f65845c376203472a",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "one copy is written as copies",
+      "file": "src/challenge/zero-multiset.ts",
+      "artifactSha256": "d6188db0e8da377175b0b4c956bd7339d33aaa9f7a07f1c200a0e9def918a35a",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "an even answer is called odd",
+      "file": "src/challenge/zero-multiset.ts",
+      "artifactSha256": "b1255de1ed64ae9ebc3235d30552b42854c7804b55eeb11b7275f2eebd7599ff",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "the record forgets how often the lab hashed",
+      "file": "src/challenge/zero-multiset.ts",
+      "artifactSha256": "cfc33e34eb69b14613b1e0cfc4b06a725030f3d6c44a1758a4e1e92374fa5431",
+      "failedTest": "records the counts, the digest and what set mode says"
+    },
+    {
+      "name": "the record keeps no digest",
+      "file": "src/challenge/zero-multiset.ts",
+      "artifactSha256": "559938a2b70ed18a01756673af5866f88094e605e46c122ed213bb820db7f1a7",
+      "failedTest": "records the counts, the digest and what set mode says"
+    }
+  ],
+  "allKilled": true
+}

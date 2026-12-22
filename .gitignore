@@ -13,3 +13,6 @@ chat.md
 _MASTER-TEMPLATE.md
 *-brief.md
 brief.md
+__pycache__/
+# The deploy workflow's unit-test step writes this report into the checkout.
+vitest-results.json

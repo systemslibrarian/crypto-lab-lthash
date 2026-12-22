@@ -20,6 +20,8 @@ The **deployed instance** is N = 1024 words of d = 16 bits — a 2,048-byte dige
 
 The **security model** is set-collision resistance in the random oracle model: no adversary should find two distinct finite sets with the same digest. That reduces to the average-case hardness of **ternary SIS** — finding a non-zero vector with coefficients in {−1, 0, 1} in the kernel of a random matrix — because a collision between two sets is exactly the difference of their indicator vectors.
 
+The **Challenge** panel is where you write the attack yourself: a Python program of your own, run in the page, measured over fresh games. It plays the easier half of the same idea — a relation with **copies** allowed, found with linear algebra modulo 2^8 in 25 hashed items, where the one-bit recursion of exhibit 4, which keeps to sets, needs (N + 1)^d of them.
+
 And that is where the power-of-two modulus bites. A modulus of 2^d factors, so an attacker can peel the factors off one at a time: among any N + 1 vectors some non-empty subset sums to an even number in every word, and halving that sum lands in a modulus one bit smaller. Repeat d times and the result is a set whose digest is zero. This lab runs that recursion for real at reduced sizes, and runs the 2026 improvement that cancels **two** bits per step while keeping the coefficients ternary.
 
 **Primitives and sources.**
@@ -36,6 +38,8 @@ And that is where the power-of-two modulus bites. A modulus of 2^d factors, so a
 4. **Cancel Them All** — The centrepiece. Press "cancel the next bit" and watch the working modulus fall from 2^d to 1 while the list of base items behind the surviving vector changes under you. When the modulus reaches 1 the surviving vector is all zeros. Then press "re-hash the set": the item names go to a checker in [`src/check/verify.ts`](src/check/verify.ts) that imports only the hash, re-hashes every item, adds the vectors itself and compares all N words. A second pair, S ∪ T against T, shows the collision is not an artefact of comparing with the empty set. The measured query count sits beside (N + 1)^d, and beside 1025^16 computed exactly with `BigInt` for the deployed instance.
 5. **Two Bits At A Time** — The 2026 paper's improvement, implemented from the paper. Each layer cancels two modulus bits instead of one: it kills the parity with a subset of a retained basis, then solves a second binary system for **signs** that push the combination into 4·(Z/2^s)^N. Changing a sign preserves parity, because −1 ≡ 1 (mod 2), so the first cancellation survives the second step and the coefficients stay in {−1, 0, 1} — which is why the result is two sets rather than one. The run is self-certifying through the same independent checker, the measured query count is compared with (N + 1)^d at the same size, and the paper's own cost formulas are evaluated in the page for N = 1024, d = 16.
 6. **Updates Correct, Sets Different** — The negative-claim exhibit. Two different sets, produced by the recursion, in a state where **every check the page performs reports success**: each digest maintained incrementally equals the digest recomputed from scratch, and a round trip returns both exactly. The sets share no item and their digests are identical in every word. The construction has no failure code to raise, and the page says so rather than inventing one.
+
+7. **Challenge** — Write the attack yourself in Python, inside the page, and measure how often it works. A reduced instance of 24 words of 8 bits draws 25 fresh items per game; your program returns how many copies of each item it uses, and the lab builds that multiset with its own `LtHash` in signed-count arithmetic. See the Challenge section below.
 
 Several exhibits end with an optional quick check — one question with an immediate explanation — aimed at a common misconception. The lab is fully usable whether or not you answer them.
 
@@ -75,13 +79,82 @@ Only deployments that can be cited:
 npm install
 npm run dev           # http://localhost:5173/crypto-lab-lthash/
 npm run build         # typecheck + production build to dist/
-npm test              # unit tests: the Folly vector, RFC 7693, both recursions
-npm run test:a11y     # the whole browser suite: axe gate, claims, verdicts, coverage
+npm test              # the kit tests, then the unit tests: the Folly vector, RFC 7693, both recursions
+npm run test:unit     # just the unit tests
+npm run test:python   # just the Challenge kit tests in python/
+npm run test:a11y     # the whole browser suite: axe gate, claims, verdicts, coverage, Challenge
 npm run test:claims   # just the claims suite
 npm run test:verdicts # just the verdict and coverage suites
 npm run test:mutation # apply, judge and revert the eight recorded mutations
 npm run mutate list   # what those mutations are and what each one must kill
+npm run test:challenge-mutations  # the deliberate mistakes in the Challenge game
 ```
+
+The take-home version of the Challenge needs nothing but Python 3.10 or newer:
+
+```bash
+cd python
+python3 run_game.py starters/zero_multiset.py
+python3 -m unittest discover -s tests
+```
+
+## Challenge: build a multiset whose digest is zero
+
+The Challenge panel (the last tab, also reachable at
+[`#challenge`](https://systemslibrarian.github.io/crypto-lab-lthash/#challenge)) asks you to write
+the attack in Python, in the page, and measures it over fresh games.
+
+**The instance.** A reduced instance of this lab's own LtHash: **N = 24 words of d = 8 bits**, so
+every word is counted modulo 2^8 = 256. Every game draws a fresh 4-byte tag and builds **25 items**
+from it, `lt-<tag>-00` to `lt-<tag>-24` — one item more than there are words.
+
+**What your program receives.** `oracle.info()` is free (up to 8 calls) and returns the instance, the
+25 item names and the limits. `oracle.vectors()` is the one counted call of the game; it hashes all
+25 items and returns their 25 vectors of 24 words each. There is no other call. Python's `hashlib`
+cannot compute the expansion itself, because `hashlib.blake2b` refuses `depth = 0`, which
+BLAKE2Xb's output blocks need.
+
+**What it must return.** `def build_input(oracle) -> list[int]` returns 25 counts, in the order of
+`info()["items"]`: how many copies of that item go into a multiset. Each count is a whole number from
+0 to 255. There is no count 256 — a word is modulo 256, so 256 copies of one item add nothing.
+
+**How a game is won.** All three, each named separately in the result:
+
+1. at least one copy is used (the empty multiset always hashes to zero);
+2. all 24 words of the digest are zero, built by this lab's own `LtHash` in signed-count arithmetic
+   and confirmed by its own `recomputeFromScratch()`;
+3. at least one count is odd — a relation whose counts are all even is two times a relation in a
+   modulus one bit smaller, so it never cancels the last bit.
+
+A wrong return type, a count outside 0 to 255, a list of the wrong length, an argument to `info()`
+or `vectors()`, more than 8 calls to `info()` or a second call to `vectors()` ends the game as an
+error, which is never a win.
+
+**Predicted results.** The reference solution wins every game: over Z/2^8 the 24 × 25 matrix always
+has a free column whose coefficient vector is a relation, and at least one of its counts is odd
+because the column bookkeeping is an invertible change of coordinates, which modulo 2 cannot turn a
+single item into zero. The starter returns 25 zeros and wins none. The control — the
+same elimination run modulo 2, with every count multiplied by 128 — reaches a digest of zero in
+every game and still wins none, because all its counts are then even. A program that guesses wins
+about one game in 2^192.
+
+**What a win does and does not show.** The relation uses copies, so this lab's **set mode** refuses
+the same answer, and the result line says so. The lab's security claim is about finite sets, where
+each item is used at most once, so this is **not** a finite-set collision. Exhibits 4 and 5 produce
+those: at this size the one-bit recursion of exhibit 4 would take (N + 1)^d = 25^8 ≈ 1.5 × 10^11
+hashed items, and the two-bit lifting of exhibit 5 fewer, but still far more than the 25 this game
+uses. A prime modulus would remove the even pivots and the "two times a smaller one" relation; it
+would not remove this weakness, because with copies allowed linear algebra finds a relation for any
+modulus.
+
+**The game and its kit.** The game is [`src/challenge/zero-multiset.ts`](src/challenge/zero-multiset.ts),
+judged only by `src/lthash/lthash.ts`, and its panel text is in
+[`src/student-challenge.ts`](src/student-challenge.ts). [`python/`](python/README.md) is the same
+game as a take-home kit — `oracle.py`, a starter, a worked solution, `run_game.py`, the fixture and
+the kit tests — zipped into `lthash-python-kit.zip` at build time. It needs Python 3.10 or newer and
+nothing else: `python/labkit/blake2xb.py` is a pure-Python BLAKE2b with an open parameter block,
+written from RFC 7693 and anchored to the RFC's own "abc" vector and to Folly's published 2,048-byte
+LtHash checksum.
 
 ## Related Demos
 
@@ -93,10 +166,11 @@ npm run mutate list   # what those mutations are and what each one must kill
 
 ## Build & Verify
 
-- **76 unit tests** (Vitest, colocated `src/**/*.test.ts`) and **36 browser tests** (Playwright), run in CI on every push and before every merge.
+- **85 unit tests** (Vitest, colocated `src/**/*.test.ts`) and **52 browser tests** (Playwright, the Challenge suite included), run in CI on every push and before every merge. The **11 kit tests** in `python/tests` run with `npm test` and `npm run test:python`.
 - **The Folly reference vector.** [`src/lthash/folly-vector.ts`](src/lthash/folly-vector.ts) holds the 2,048-byte checksum from `folly/crypto/test/LtHashTest.cpp`, test `addObjectWithKnownValue`, at commit `f416c5d1cac01f8f3a59bce209a9ebb877da7307`. The hex was extracted from the downloaded file by a script, never retyped, and the Apache-2.0 notice travels with it. [`src/lthash/lthash.test.ts`](src/lthash/lthash.test.ts) reproduces it two ways — by the four-step add/remove sequence and by adding only the two items that remain — and checks its SHA-256.
 - **BLAKE2b against three implementations.** [`src/hash/blake2b.test.ts`](src/hash/blake2b.test.ts) checks the RFC 7693 Appendix A vector for `"abc"`, cross-checks `node:crypto`'s BLAKE2b-512 on messages from 0 to 10,000 bytes including a random-length sweep, and reproduces seven Python `hashlib` vectors covering short digests and the tree-parameter fields the extendable-output mode depends on.
 - **The recursions, measured.** [`src/attack/onebit.test.ts`](src/attack/onebit.test.ts) runs the one-bit recursion at (4, 4), (6, 6) and (8, 6) and asserts the query count is exactly (N + 1)^d — 625, 117,649 and 531,441 — with every result re-hashed to zero by the independent checker. [`src/attack/twobit.test.ts`](src/attack/twobit.test.ts) runs the two-bit recursion at seven sizes, requires every result to pass the same checker, requires fewer queries than (N + 1)^d, and reproduces the paper's own figures from its formulas: p(1024, 550) ≈ 0.98982, an affine per-output cost of ≈ 1069.70x + 511.57, log₂ E[Q] ≈ 81.07, and the Table 4 budgets for the 20-bit and 32-bit instances.
+- **The Challenge game, and its deliberate mistakes.** [`src/challenge/zero-multiset.test.ts`](src/challenge/zero-multiset.test.ts) pins the instance and the limits, reproduces every value of [`python/fixtures/zero-multiset.json`](python/fixtures/zero-multiset.json), plays fresh games with the reference relation and with the control, and checks each of the three win conditions, every explanation text and the post-game record on its own. [`scripts/challenge-mutations.mjs`](scripts/challenge-mutations.mjs) records 36 deliberate mistakes in that game — one per win condition, limit, parsing rule and disclosed value — and `npm run test:challenge-mutations` requires the named test to fail for every one of them, in a temporary copy, with the production build proved different. The kit in [`python/`](python/README.md) has its own 11 tests, which reproduce the same fixture, the RFC 7693 vector and Folly's published checksum from the kit's own BLAKE2b.
 - **A collision is never reported by the code that found it.** [`src/check/verify.ts`](src/check/verify.ts) imports only the hash — asserted by a test that reads its own module specifiers — and refuses a duplicate item, two equal sets, and any pair whose digests differ in any word.
 - **Accessibility gate** — `@axe-core/playwright` scans the production build for **zero** WCAG 2.1 A/AA violations across every driven state at 1280px and 380px ([`e2e/a11y.spec.ts`](e2e/a11y.spec.ts)). The gate also asserts axe's `incomplete` bucket, computes contrast arithmetically over composited backdrops, measures non-text contrast on every control boundary, and checks reflow, scroller reachability and focus visibility — none of which axe has a rule for.
 - **Claims and verdicts** — [`e2e/claims.spec.ts`](e2e/claims.spec.ts) re-derives the page's headline claims rather than re-asserting them: the homomorphism recomputed from three rendered word strips, (N + 1)^d recomputed with `BigInt` from the N and d on screen, H("b") recovered from the difference of two printed rows, and the deployed digest's SHA-256 recomputed with `node:crypto`. [`e2e/verdicts.spec.ts`](e2e/verdicts.spec.ts) asserts every rendered outcome's words and painted state together, and [`e2e/verdict-coverage.spec.ts`](e2e/verdict-coverage.spec.ts) fails the run if any verdict word, verdict styling or statistics value renders outside a marker.

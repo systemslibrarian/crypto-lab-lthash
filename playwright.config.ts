@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url';
 import { defineConfig, devices } from '@playwright/test';
 
 /**
@@ -18,8 +19,11 @@ export default defineConfig({
   retries: process.env.CI ? 1 : 0,
   reporter: process.env.CI ? 'list' : [['list'], ['html', { open: 'never' }]],
   outputDir: 'test-results/artifacts',
-  globalSetup: './e2e/global-setup.ts',
-  globalTeardown: './e2e/global-teardown.ts',
+  // Absolute, so the suite can also be driven from a config outside this folder: a
+  // relative path is resolved against the config's own directory, and the two hooks are
+  // what make the mutation record's runtime half enforceable, so they must always load.
+  globalSetup: fileURLToPath(new URL('./e2e/global-setup.ts', import.meta.url)),
+  globalTeardown: fileURLToPath(new URL('./e2e/global-teardown.ts', import.meta.url)),
   use: {
     baseURL: 'http://localhost:4238/crypto-lab-lthash/',
     colorScheme: 'dark', // dark is the only theme
@@ -31,6 +35,9 @@ export default defineConfig({
     { name: 'claims', testMatch: /claims\.spec\.ts/, use: { ...devices['Desktop Chrome'] } },
     { name: 'verdicts', testMatch: /verdicts\.spec\.ts/, use: { ...devices['Desktop Chrome'] } },
     { name: 'coverage', testMatch: /verdict-coverage\.spec\.ts/, use: { ...devices['Desktop Chrome'] } },
+    // The student Challenge: Python in the page, so it runs in Chromium only, and the
+    // lab's publishing workflow runs it because `npx playwright test` runs every project.
+    { name: 'challenge', testMatch: /challenge\.spec\.ts/, use: { ...devices['Desktop Chrome'] } },
   ],
   webServer: {
     // Build before serving: `vite preview` only serves whatever is already in
