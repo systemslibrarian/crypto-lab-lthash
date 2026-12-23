@@ -1,5 +1,13 @@
 [
   {
+    "label": "Original randomize-then-combine incremental hash",
+    "citation": "Mihir Bellare, Daniele Micciancio. A New Paradigm for Collision-Free Hashing: Incrementality at Reduced Cost. Advances in Cryptology – EUROCRYPT ’97, LNCS 1233, pp. 163–192, 1997.",
+    "doi": "10.1007/3-540-69053-0_13",
+    "catalogId": "EP1997-0001",
+    "checkedUtc": "2026-12-23",
+    "note": "Introduces randomize-then-combine hashing, the family LtHash belongs to: hash each indexed block on its own and combine the results in a commutative group, so a change to one block is an update rather than a recomputation, the property exhibit 1 shows."
+  },
+  {
     "label": "LtHash update-propagation construction",
     "citation": "Kevin Lewi, Wonho Kim, Ilya Maykov, Stephen Weis. Securing Update Propagation with Homomorphic Hashing. Cryptology ePrint Archive, Paper 2019/227, 2019.",
     "doi": null,
@@ -9,6 +17,22 @@
     "linkLabel": "ePrint report",
     "noDoiReason": "No DOI is displayed in the checked author publication record; the ePrint identifier is retained.",
     "note": "The construction paper referenced by the lab for finite-set hashing and signed update propagation."
+  },
+  {
+    "label": "Generalized birthday attack",
+    "citation": "David Wagner. A Generalized Birthday Problem. Advances in Cryptology – CRYPTO 2002, pp. 288–304, 2002.",
+    "doi": "10.1007/3-540-45708-9_19",
+    "catalogId": "CL16180",
+    "checkedUtc": "2026-12-23",
+    "note": "Introduces the k-tree algorithm for the generalized birthday problem: choose one vector from each of k lists so that they combine to zero. LtHash16’s estimate of at least 200 bits of collision security was made against generalized-birthday attacks of this kind, whose costs exhibit 5 quotes beside the one-bit recursion and the two-bit attack."
+  },
+  {
+    "label": "Source of the one-bit recursion",
+    "citation": "Yilei Chen, Qipeng Liu, Mark Zhandry. Quantum Algorithms for Variants of Average-Case Lattice Problems via Filtering. Advances in Cryptology – EUROCRYPT 2022, LNCS 13277, pp. 372–401, 2022.",
+    "doi": "10.1007/978-3-031-07082-2_14",
+    "catalogId": "EP2021-1093",
+    "checkedUtc": "2026-12-23",
+    "note": "Appendix A records, credited to Regev, the classical recursion that exhibits 3 and 4 run with a power-of-two modulus, cancelling one bit at a time; the two-bit lifting paper behind exhibit 5 (Ding, Gong, Jiang and Tang, IACR ePrint 2026/2083) cites it from there. The rest of the paper is about quantum algorithms for average-case lattice problems, which this lab does not use."
   },
   {
     "doi": "10.17487/RFC7693",
