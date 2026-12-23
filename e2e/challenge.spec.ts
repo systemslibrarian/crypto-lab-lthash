@@ -65,7 +65,7 @@ test.describe('This lab', () => {
     await page.goto('.');
     const tabs = page.locator('.tab-btn');
     await expect(tabs).toHaveCount(7);
-    await expect(tabs.last()).toHaveText('Challenge');
+    await expect(tabs.last()).toHaveText('07 Challenge');
     await expect(tabs.last()).toHaveAttribute('aria-controls', 'panel-challenge');
     await expect(page.locator('#panel-challenge')).toBeHidden();
 

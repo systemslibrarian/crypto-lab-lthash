@@ -190,14 +190,14 @@
       </aside>
 
       <nav class="tabs" aria-label="Exhibits">
-        <div class="tab-list" role="tablist" aria-label="LtHash exhibits">
-          <button class="tab-btn" role="tab" id="tab-update" aria-selected="true" aria-controls="panel-update" data-panel="update">A Hash You Can Update</button>
-          <button class="tab-btn" role="tab" id="tab-deployed" aria-selected="false" aria-controls="panel-deployed" data-panel="deployed" tabindex="-1">The Real One</button>
-          <button class="tab-btn" role="tab" id="tab-onebit" aria-selected="false" aria-controls="panel-onebit" data-panel="onebit" tabindex="-1">Cancel One Bit</button>
-          <button class="tab-btn" role="tab" id="tab-recursion" aria-selected="false" aria-controls="panel-recursion" data-panel="recursion" tabindex="-1">Cancel Them All</button>
-          <button class="tab-btn" role="tab" id="tab-twobit" aria-selected="false" aria-controls="panel-twobit" data-panel="twobit" tabindex="-1">Two Bits At A Time</button>
-          <button class="tab-btn" role="tab" id="tab-limit" aria-selected="false" aria-controls="panel-limit" data-panel="limit" tabindex="-1">Updates Correct, Sets Different</button>
-          <button class="tab-btn" role="tab" id="tab-challenge" aria-selected="false" aria-controls="panel-challenge" data-panel="challenge" tabindex="-1">Challenge</button>
+        <div class="tab-list exhibit-strip" role="tablist" aria-label="LtHash exhibits">
+          <button class="tab-btn exhibit-strip-item" role="tab" id="tab-update" aria-selected="true" aria-controls="panel-update" data-panel="update"><span class="exhibit-strip-num">01</span> A Hash You Can Update</button>
+          <button class="tab-btn exhibit-strip-item" role="tab" id="tab-deployed" aria-selected="false" aria-controls="panel-deployed" data-panel="deployed" tabindex="-1"><span class="exhibit-strip-num">02</span> The Real One</button>
+          <button class="tab-btn exhibit-strip-item" role="tab" id="tab-onebit" aria-selected="false" aria-controls="panel-onebit" data-panel="onebit" tabindex="-1"><span class="exhibit-strip-num">03</span> Cancel One Bit</button>
+          <button class="tab-btn exhibit-strip-item" role="tab" id="tab-recursion" aria-selected="false" aria-controls="panel-recursion" data-panel="recursion" tabindex="-1"><span class="exhibit-strip-num">04</span> Cancel Them All</button>
+          <button class="tab-btn exhibit-strip-item" role="tab" id="tab-twobit" aria-selected="false" aria-controls="panel-twobit" data-panel="twobit" tabindex="-1"><span class="exhibit-strip-num">05</span> Two Bits At A Time</button>
+          <button class="tab-btn exhibit-strip-item" role="tab" id="tab-limit" aria-selected="false" aria-controls="panel-limit" data-panel="limit" tabindex="-1"><span class="exhibit-strip-num">06</span> Updates Correct, Sets Different</button>
+          <button class="tab-btn exhibit-strip-item" role="tab" id="tab-challenge" aria-selected="false" aria-controls="panel-challenge" data-panel="challenge" tabindex="-1"><span class="exhibit-strip-num">07</span> Challenge</button>
         </div>
       </nav>
 
@@ -217,8 +217,8 @@
 
 <section id="further-reading" aria-labelledby="further-reading-title">
     <h2 id="further-reading-title">Further reading</h2>
-    <p>The papers behind this lab: the construction and its origin, the attacks it demonstrates or discusses, and the specification it follows.</p>
-    <ul>
+    <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
+    <ul role="list">
       <li><strong>Original randomize-then-combine incremental hash.</strong> Mihir Bellare, Daniele Micciancio. A New Paradigm for Collision-Free Hashing: Incrementality at Reduced Cost. Advances in Cryptology – EUROCRYPT ’97, LNCS 1233, pp. 163–192, 1997. <a href="https://doi.org/10.1007/3-540-69053-0_13" target="_blank" rel="noopener noreferrer">doi:10.1007/3-540-69053-0_13</a>. Introduces randomize-then-combine hashing, the family LtHash belongs to: hash each indexed block on its own and combine the results in a commutative group, so a change to one block is an update rather than a recomputation, the property exhibit 1 shows.</li>
       <li><strong>LtHash update-propagation construction.</strong> Kevin Lewi, Wonho Kim, Ilya Maykov, Stephen Weis. Securing Update Propagation with Homomorphic Hashing. Cryptology ePrint Archive, Paper 2019/227, 2019. <a href="https://eprint.iacr.org/2019/227" target="_blank" rel="noopener noreferrer">ePrint report</a>. The construction paper referenced by the lab for finite-set hashing and signed update propagation.</li>
       <li><strong>Generalized birthday attack.</strong> David Wagner. A Generalized Birthday Problem. Advances in Cryptology – CRYPTO 2002, pp. 288–304, 2002. <a href="https://doi.org/10.1007/3-540-45708-9_19" target="_blank" rel="noopener noreferrer">doi:10.1007/3-540-45708-9_19</a>. Introduces the k-tree algorithm for the generalized birthday problem: choose one vector from each of k lists so that they combine to zero. LtHash16’s estimate of at least 200 bits of collision security was made against generalized-birthday attacks of this kind, whose costs exhibit 5 quotes beside the one-bit recursion and the two-bit attack.</li>
@@ -229,15 +229,22 @@
 
 <!-- END GENERATED FURTHER READING -->
 
-<footer class="scripture-footer">
-        <p class="footer-links">
-          Related demos:
-          <a href="https://systemslibrarian.github.io/crypto-lab-lll-break/" target="_blank" rel="noopener noreferrer">crypto-lab-lll-break</a> ·
-          <a href="https://systemslibrarian.github.io/crypto-lab-lattice-builder/" target="_blank" rel="noopener noreferrer">crypto-lab-lattice-builder</a> ·
-          <a href="https://systemslibrarian.github.io/crypto-lab-collision-vault/" target="_blank" rel="noopener noreferrer">crypto-lab-collision-vault</a> ·
-          <a href="https://systemslibrarian.github.io/crypto-lab-merkle-proofs/" target="_blank" rel="noopener noreferrer">crypto-lab-merkle-proofs</a> ·
-          <a href="https://systemslibrarian.github.io/crypto-lab-hash-zoo/" target="_blank" rel="noopener noreferrer">crypto-lab-hash-zoo</a>
-        </p>
+      <!-- BEGIN GENERATED RELATED DEMOS -->
+
+<nav class="related-demos" aria-labelledby="related-demos-title">
+    <h2 id="related-demos-title">Related demos</h2>
+    <ul role="list">
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-lll-break/">LLL Break</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-lattice-builder/">Lattice Builder</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-collision-vault/">Collision Vault</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-merkle-proofs/">Merkle Proofs</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-hash-zoo/">Hash Zoo</a></li>
+    </ul>
+  </nav>
+
+<!-- END GENERATED RELATED DEMOS -->
+
+      <footer class="scripture-footer">
         <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
       </footer>
     </div>

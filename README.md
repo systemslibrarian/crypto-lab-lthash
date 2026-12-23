@@ -156,14 +156,6 @@ nothing else: `python/labkit/blake2xb.py` is a pure-Python BLAKE2b with an open 
 written from RFC 7693 and anchored to the RFC's own "abc" vector and to Folly's published 2,048-byte
 LtHash checksum.
 
-## Related Demos
-
-- [crypto-lab-lll-break](https://systemslibrarian.github.io/crypto-lab-lll-break/) — lattice reduction, the other way of attacking a short-vector problem.
-- [crypto-lab-lattice-builder](https://systemslibrarian.github.io/crypto-lab-lattice-builder/) — bases, short vectors and the geometry behind SIS.
-- [crypto-lab-collision-vault](https://systemslibrarian.github.io/crypto-lab-collision-vault/) — collisions in ordinary hash functions, where the birthday bound really is the bar.
-- [crypto-lab-merkle-proofs](https://systemslibrarian.github.io/crypto-lab-merkle-proofs/) — the other way to keep a digest over a changing set, and what it costs to update.
-- [crypto-lab-hash-zoo](https://systemslibrarian.github.io/crypto-lab-hash-zoo/) — the families this one is not a member of.
-
 ## Build & Verify
 
 - **85 unit tests** (Vitest, colocated `src/**/*.test.ts`) and **52 browser tests** (Playwright, the Challenge suite included), run in CI on every push and before every merge. The **11 kit tests** in `python/tests` run with `npm test` and `npm run test:python`.
@@ -181,15 +173,11 @@ LtHash checksum.
 
 Everything runs in the browser with no network I/O after the static load. For a short item that fits one BLAKE2b input block, the full Folly instance uses one root compression and 32 output-block compressions. A reduced instance reading only the first output block uses one of each. Elapsed times depend on the device, browser and input. Instances whose (N + 1)^d exceeds 600,000 are refused with the count and the cap named, which is why the deployed instance cannot be attacked here: it would need 1025^16 ≈ 2^160 hash queries.
 
----
-
-*One of the browser demos in the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
-
-*"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*
-
 ## Further reading
 
 <!-- BEGIN GENERATED FURTHER READING -->
+
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
 
 - **Original randomize-then-combine incremental hash.** Mihir Bellare, Daniele Micciancio. A New Paradigm for Collision-Free Hashing: Incrementality at Reduced Cost. Advances in Cryptology – EUROCRYPT ’97, LNCS 1233, pp. 163–192, 1997. [doi:10.1007/3-540-69053-0_13](https://doi.org/10.1007/3-540-69053-0_13). Introduces randomize-then-combine hashing, the family LtHash belongs to: hash each indexed block on its own and combine the results in a commutative group, so a change to one block is an update rather than a recomputation, the property exhibit 1 shows.
 - **LtHash update-propagation construction.** Kevin Lewi, Wonho Kim, Ilya Maykov, Stephen Weis. Securing Update Propagation with Homomorphic Hashing. Cryptology ePrint Archive, Paper 2019/227, 2019. [ePrint report](https://eprint.iacr.org/2019/227). The construction paper referenced by the lab for finite-set hashing and signed update propagation.
@@ -199,4 +187,22 @@ Everything runs in the browser with no network I/O after the static load. For a 
 
 <!-- END GENERATED FURTHER READING -->
 
-The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+## Related demos
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [LLL Break](https://systemslibrarian.github.io/crypto-lab-lll-break/)
+- [Lattice Builder](https://systemslibrarian.github.io/crypto-lab-lattice-builder/)
+- [Collision Vault](https://systemslibrarian.github.io/crypto-lab-collision-vault/)
+- [Merkle Proofs](https://systemslibrarian.github.io/crypto-lab-merkle-proofs/)
+- [Hash Zoo](https://systemslibrarian.github.io/crypto-lab-hash-zoo/)
+
+<!-- END GENERATED RELATED DEMOS -->
+
+The page and these two lists share `src/reading.json` and `src/related.json`. Run `npm run reading:write` in the application directory after editing either; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+
+---
+
+*One of the browser demos in the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
+
+*"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*

@@ -72,6 +72,8 @@ function wireTabs(): void {
       const key = tab.dataset.panel as PanelKey;
       trackHash(key);
       selectTab(key);
+      // A click also brings the panel's top to just under the sticky top bar (its scroll-margin-top).
+      panelEl(key).scrollIntoView({ block: 'start' });
     });
     // Roving-tabindex arrow-key navigation across the tablist (WAI-ARIA pattern).
     tab.addEventListener('keydown', (e) => {

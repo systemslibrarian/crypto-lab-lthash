@@ -958,7 +958,7 @@ export async function driveAllStates(page: Page, theme: string): Promise<void> {
   // ── 7. The Challenge ───────────────────────────────────────────────────
   // Last, because it is the only state that starts a Python runtime, and because the
   // hover and focus states above need the exhibits' own controls on screen.
-  await openTab(page, /^Challenge$/, '#panel-challenge');
+  await openTab(page, /^07 Challenge$/, '#panel-challenge');
   await scanAt('challenge: the panel as a student arrives at it, nothing run yet');
 
   for (const summary of await page.locator('#challenge summary:visible').all()) await summary.click();
