@@ -4,7 +4,7 @@
 
 An interactive, browser-only lab for LtHash, the lattice-based set hash you can update by adding. Add and remove items and watch the digest follow word by word, run the deployed 16-bit instance against its reference vector, then cancel the modulus one bit at a time until a set of items hashes to all zeros — with every collision re-hashed from scratch by a checker that never sees the attack.
 
-> **Not production cryptography — a teaching demo.** Everything runs in your browser; there is no backend and nothing is stored. The BLAKE2b and BLAKE2Xb code here is hand-rolled for transparency, not for constant-time safety. For real use, take the audited implementation in [Folly](https://github.com/facebook/folly/tree/main/folly/crypto).
+> **Not production cryptography — a teaching demo.** Everything runs in your browser; there is no backend, and the only thing stored is the dark-theme setting. The BLAKE2b and BLAKE2Xb code here is hand-rolled for transparency, not for constant-time safety. For real use, take the audited implementation in [Folly](https://github.com/facebook/folly/tree/main/folly/crypto).
 
 ## What It Is
 
